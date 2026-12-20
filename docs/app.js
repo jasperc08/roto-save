@@ -98,7 +98,11 @@ function room(e,game){
 const fmt=e=>e.i===3?'D / P / Pt / HG / SS':e.versions.join(' / ')
 const categories=['Stationary','Spin-off','Progression','Other']
 const label=e=>e.type==='Reward'?'Spin-off':[1,3,7].includes(e.i)?'Progression':['Hunt','Event hunt'].includes(e.type)&&e.i!==6?'Stationary':'Other'
-const desc=e=>e.i===8?({Ranger:'Manaphy Egg','Shadows of Almia':'Manaphy Egg, Riolu, Darkrai','Guardian Signs':'Manaphy Egg, Deoxys, Heatran, Shaymin'}[e.family]):e.loc
+const rangerRewards={
+ Ranger:['Manaphy Egg'],
+ 'Shadows of Almia':['Manaphy Egg','Riolu','Darkrai'],
+ 'Guardian Signs':['Manaphy Egg','Heatran','Shaymin','Deoxys']
+}
 const ranchList=()=>ranchEvents.map(([name,group])=>'<div><dt>'+name+'</dt><dd>'+group+'</dd></div>').join('')
 const searchState={q:'',game:'',method:''}
 const pick=(id,title,items)=>`<select id="${id}" aria-label="${title}"><option value="">${title}</option>${items}</select>`
@@ -107,7 +111,7 @@ function guides(){
  <div class="between count"><span role="status"></span><button class="link">Clear filters</button></div><div class="grid"></div>`
  function update(){
  const {q,game,method}=searchState
- const list=entries.filter(e=>(!game||e.versions.includes(game))&&(!method||label(e)===method)&&slug([e.p,e.type,e.type==="Roamer"?"roaming":"",fmt(e),e.versions.join(" "),desc(e),label(e),e.desc,e.steps.flat(),Object.values(e.guides||{}).flat(2),e.i===2?ranchEvents.flat():''].join(' ')).includes(slug(q)))
+ const list=entries.filter(e=>(!game||e.versions.includes(game))&&(!method||label(e)===method)&&slug([e.p,e.type,e.type==="Roamer"?"roaming":"",fmt(e),e.versions.join(" "),e.loc,...(rangerRewards[e.family]||[]),label(e),e.desc,e.steps.flat(),Object.values(e.guides||{}).flat(2),e.i===2?ranchEvents.flat():''].join(' ')).includes(slug(q)))
  $('.count span').textContent=list.length+' '+(list.length===1?'guide':'guides')
  $('.count button').hidden=!(q||game||method)
  $('.grid').innerHTML=list.map(e=>`<a class="entry" href="#guide/${e.id}${game?'/'+slug(game):''}"><strong>${e.p}</strong><small>${fmt(e)}</small></a>`).join('')||'<p>Try a different title or clear the filters.</p>'
@@ -149,12 +153,13 @@ function detail(e,v){
  if(donor)req=['Two DS systems and a compatible Generation IV recipient','Use this save only for Ranger Net. It has no playable story.']
  if(chosen==='Ranger')req=['Two DS systems and a compatible Sinnoh game, such as Diamond or Pearl','Use this file only for Ranger Net. Keep your original save backed up.']
  const steps=chosen==='Ranger'?['Choose Ranger Net → Check the Egg. Skip Play a special mission and New Game.', 'Tap the lower screen in Manaphy Egg Watch. Choose Send message when the recruitment message appears.', 'Start the recipient game on the other DS and follow the local transfer prompts. The sender reached the recruitment broadcast screen in testing. Wireless receipt is unverified.']:donor?['Choose Ranger Net on the title screen. Do not select Continue or New Game.', 'Choose Send a Pokémon, then the reward.'+(chosen==='Guardian Signs'?' Deoxys is on the second page.':''),'Open the local link on the recipient system and follow the prompts. The menu was tested through Transmit. Wireless delivery is unverified.']:hunt?hunt[1]:summit?['Walk north between the pillars until the dialogue begins.','Advance the dialogue to start the level 47 battle. Reset to before the approach to retry.']:regi?['Face north and press A to wake Regigigas.','Watch for sparkles as the battle begins. If it isn’t shiny, hold L + R + Start + Select, then choose Continue.',e.family==='Platinum'?'At level 1, put it to sleep and throw a ball. Avoid damaging moves. Save after the catch.':'Put it to sleep and use False Swipe if needed. Catch it and save.']:e.steps.map(([a,b])=>b)
- const metadata=summit?chosen+' · Spear Pillar · Lv. 47':regi?`${fmt(e)} · Snowpoint Temple B5F · Lv. ${e.family==='Platinum'?1:70} · 1 in 8,192`:fmt(e)+' · '+desc(e)
+ const metadata=summit?chosen+' · Spear Pillar · Lv. 47':regi?`${fmt(e)} · Snowpoint Temple B5F · Lv. ${e.family==='Platinum'?1:70} · 1 in 8,192`:donor?chosen:fmt(e)+' · '+e.loc
  const heading=({1:'Claim the rewards',2:'Earn Phione and Mew',4:'Box 2 · HOME challenges',8:'Transfer the reward'})[e.i]||'Encounter and hunt process'
  main.innerHTML=`<a class="crumb" href="#guides">← Guides</a><div class="intro"><div><h1>${e.p}</h1><div class="sub">${metadata}</div></div><div class="line">${e.versions.length>1?`<select id="version" aria-label="Game">${opts(e.versions,chosen)}</select>`:''}<a class="btn" href="#generate/${e.id}/${slug(chosen)}">Download save file</a></div></div>
  ${req?`<div class="${room(e,chosen)?'withroom':''}"><section><h2>Prerequisites</h2><ul>${req.map(x=>`<li>${x}</li>`).join('')}</ul></section>${room(e,chosen)}</div>`:room(e,chosen)+'<p>Guide pending gameplay verification.</p>'}
  ${steps.length?`<h2>${heading}</h2>`:''}
  ${e.i===4?`<dl class="goals">${home.map(([slot,name,goal])=>`<div><dt><span>${slot}</span>${name}</dt><dd>${goal}</dd></div>`).join('')}</dl><a class="link" href="https://bulbapedia.bulbagarden.net/wiki/Challenge_(HOME)" target="_blank" rel="noopener">Full HOME challenge list ↗</a>`:`<ol>${steps.map((x,j)=>`<li>${e.i===2?'<b>'+e.steps[j][0]+'. </b>':''}${x}</li>`).join('')}</ol>`}
+ ${donor?`<h2>Reward list</h2><ul>${rangerRewards[chosen].map(name=>`<li>${name}</li>`).join('')}</ul>`:''}
  ${e.i===2?`<details><summary>Ranch events</summary><p>Select events when you generate the save. Attention and Totem Pole can happen without a special group.</p><dl class="ranch-list">${ranchList()}</dl></details>`:''}`
  if($('#version'))$('#version').onchange=ev=>location.hash='#guide/'+e.id+'/'+slug(ev.target.value)
 }
@@ -193,7 +198,7 @@ function generate(initial,v){
  $('#randomlabel').textContent=cute?'Randomize compatible IDs':'Randomize trainer IDs'
  const picture=room(e,g)
  const caption=(e?.i===1?'Shiny Charm':pre.value)+' · '+g
- $('.side').innerHTML=picture?picture+'<p>'+caption+'</p>':e?.i===8?'<p>'+desc(e)+'</p>':''
+ $('.side').innerHTML=picture?picture+'<p>'+caption+'</p>':''
  $('#special').innerHTML=e?.i===2?ranchOptions():cute?`<details><summary>Advanced Cute Charm settings</summary><div class="fields"><label><span>Target gender</span><select id="target">${opts(['Female','Male'])}</select></label><label><span>Species male ratio</span><select id="ratio">${opts(['50%','87.5%','75%','25%'])}</select></label></div><label><span>Nature group</span><select id="block"></select></label></details><p id="odds"></p>`:e?.i===1?'<label class="check"><input type="checkbox" checked disabled>Eligible for both Charms and the Permit</label>':''
  if(e?.i===2)bindEvents()
  if(cute){$('#target').onchange=$('#ratio').onchange=setGroups;setGroups()}
@@ -248,7 +253,6 @@ function generate(initial,v){
   link.href=downloadURL
   link.hidden=false
   if(ranger){
-   team.textContent=desc(e)
    const menu=g==='Ranger'?'Check the Egg → Send message':'Send a Pokémon'
    status.textContent='Experimental · 256 KiB. Choose Ranger Net → '+menu+'. This file has no playable story. Do not use Continue or New Game. Wireless receipt is unverified.'
    link.download=g==='Ranger'?'Pokemon Ranger (USA).sav':'Pokemon Ranger - '+(g==='Shadows of Almia'?'Shadows of Almia (USA)':'Guardian Signs (USA, Australia)')+'.sav'

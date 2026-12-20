@@ -15,14 +15,6 @@ The three Ranger games use experimental 256 KiB donors. In Ranger, select **Rang
 
 The browser loads one game pack from `templates/` when you request a main-series save. It decompresses and verifies the selected checkpoint, writes your trainer details, updates checksums and creates the download locally. Event Pokémon are already in the relevant checkpoints. Ranch also loads a resident pool. The original Ranger loads its own settings pack. The two sequels use built-in save writers. Trainer details stay in your browser.
 
-## Replace the logo
-
-Export one square SVG from Figma as [docs/mark.svg](docs/mark.svg). Keep its viewBox, outline any lettering and use a transparent background. The header and favicon share this file. The site adds the Roto-Save name beside the icon. Replace the file and reload to preview it.
-
-## GitHub Pages
-
-Serve the docs folder from the main branch. No build command is needed. See the [change history](CHANGELOG.md).
-
 ## License
 
 Copyright © 2026 Roto-Save. The original website code is [MIT licensed](LICENSE). Template data and game assets are excluded. See [third-party notices](THIRD_PARTY_NOTICES.md).

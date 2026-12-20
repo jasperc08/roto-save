@@ -1,0 +1,140 @@
+const games={
+ "Diamond": {
+  "Cute Charm Postgame": "Glitch",
+  "Azelf": "Hunt",
+  "Dialga": "Hunt",
+  "Giratina — Turnback Cave": "Hunt",
+  "Heatran": "Hunt",
+  "Regigigas": "Hunt",
+  "Uxie": "Hunt",
+  "Poké Radar Postgame": "Method",
+  "My Pokémon Ranch": "Reward",
+  "Cresselia": "Roamer",
+  "Mesprit": "Roamer"
+ },
+ "Pearl": {
+  "Cute Charm Postgame": "Glitch",
+  "Azelf": "Hunt",
+  "Giratina — Turnback Cave": "Hunt",
+  "Heatran": "Hunt",
+  "Palkia": "Hunt",
+  "Regigigas": "Hunt",
+  "Uxie": "Hunt",
+  "Poké Radar Postgame": "Method",
+  "My Pokémon Ranch": "Reward",
+  "Cresselia": "Roamer",
+  "Mesprit": "Roamer"
+ },
+ "Platinum": {
+  "Darkrai": "Event hunt",
+  "Regice": "Event hunt",
+  "Regirock": "Event hunt",
+  "Registeel": "Event hunt",
+  "Shaymin": "Event hunt",
+  "Cute Charm Postgame": "Glitch",
+  "Azelf": "Hunt",
+  "Dialga": "Hunt",
+  "Giratina — Turnback Cave": "Hunt",
+  "Heatran": "Hunt",
+  "Palkia": "Hunt",
+  "Regigigas": "Hunt",
+  "Uxie": "Hunt",
+  "Poké Radar Postgame": "Method",
+  "Cresselia": "Roamer",
+  "Legendary Birds": "Roamer",
+  "Mesprit": "Roamer"
+ },
+ "HeartGold": {
+  "Latios — Enigma Stone": "Event hunt",
+  "Sinjoh Ruins": "Event hunt",
+  "Cute Charm Postgame": "Glitch",
+  "Articuno": "Hunt",
+  "Ho-Oh": "Hunt",
+  "Kyogre": "Hunt",
+  "Lugia": "Hunt",
+  "Mewtwo": "Hunt",
+  "Moltres": "Hunt",
+  "Rayquaza": "Hunt",
+  "Suicune": "Hunt",
+  "Zapdos": "Hunt",
+  "Latias — Roaming": "Roamer",
+  "Raikou & Entei": "Roamer"
+ },
+ "SoulSilver": {
+  "Latias — Enigma Stone": "Event hunt",
+  "Sinjoh Ruins": "Event hunt",
+  "Cute Charm Postgame": "Glitch",
+  "Articuno": "Hunt",
+  "Groudon": "Hunt",
+  "Ho-Oh": "Hunt",
+  "Lugia": "Hunt",
+  "Mewtwo": "Hunt",
+  "Moltres": "Hunt",
+  "Rayquaza": "Hunt",
+  "Suicune": "Hunt",
+  "Zapdos": "Hunt",
+  "Latios — Roaming": "Roamer",
+  "Raikou & Entei": "Roamer"
+ },
+ "Black": {
+  "Cobalion": "Hunt",
+  "Kyurem": "Hunt",
+  "Landorus": "Hunt",
+  "Terrakion": "Hunt",
+  "Virizion": "Hunt",
+  "Tornadus": "Roamer"
+ },
+ "White": {
+  "Cobalion": "Hunt",
+  "Kyurem": "Hunt",
+  "Landorus": "Hunt",
+  "Terrakion": "Hunt",
+  "Virizion": "Hunt",
+  "Thundurus": "Roamer"
+ },
+ "Black 2": {
+  "Pokémon HOME Challenges": "Collection",
+  "Azelf": "Hunt",
+  "Cobalion": "Hunt",
+  "Cresselia": "Hunt",
+  "Heatran": "Hunt",
+  "Kyurem": "Hunt",
+  "Latios": "Hunt",
+  "Mesprit": "Hunt",
+  "Regice": "Hunt",
+  "Regigigas": "Hunt",
+  "Regirock": "Hunt",
+  "Registeel": "Hunt",
+  "Terrakion": "Hunt",
+  "Uxie": "Hunt",
+  "Virizion": "Hunt",
+  "Shiny Charm Postgame": "Postgame"
+ },
+ "White 2": {
+  "Pokémon HOME Challenges": "Collection",
+  "Azelf": "Hunt",
+  "Cobalion": "Hunt",
+  "Cresselia": "Hunt",
+  "Heatran": "Hunt",
+  "Kyurem": "Hunt",
+  "Latias": "Hunt",
+  "Mesprit": "Hunt",
+  "Regice": "Hunt",
+  "Regigigas": "Hunt",
+  "Regirock": "Hunt",
+  "Registeel": "Hunt",
+  "Terrakion": "Hunt",
+  "Uxie": "Hunt",
+  "Virizion": "Hunt",
+  "Shiny Charm Postgame": "Postgame"
+ },
+ "Ranger": {
+  "Ranger Net Rewards": "Reward"
+ },
+ "Shadows of Almia": {
+  "Ranger Net Rewards": "Reward"
+ },
+ "Guardian Signs": {
+  "Ranger Net Rewards": "Reward"
+ }
+};

@@ -1,0 +1,7 @@
+.DS_Store
+*.sav
+*.dsv
+*.nds
+*.pk[34567]
+*.zip
+*.log

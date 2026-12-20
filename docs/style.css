@@ -56,3 +56,5 @@ footer{flex-wrap:wrap;row-gap:10px}footer .github{color:var(--muted)}footer .git
 
 #special .events .check{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:start;margin:0;gap:10px}
 #special .events .check input{margin:3px 0 0}
+
+.brand img{transform:scale(1.22)}

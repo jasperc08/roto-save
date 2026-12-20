@@ -6,7 +6,7 @@
 
 - Local raw save downloads for 111 English DS configurations and guides for the three Ranger games.
 - Automatic Ranger preset selection and experimental Ranger Net donors for all three games, including the original US Manaphy Egg.
-- Party, Box 1 and helper level information in the download dialog.
+- Trainer details in the main-series download dialog.
 - Native save readback, story field assertions, a Master Ball capture audit and simulated conversions through Generation VII.
 - Searchable guides for all 114 game and preset combinations, with 56 upper-screen illustrations.
 - Safari and Chrome layout tests at four viewport widths.

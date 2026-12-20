@@ -2,12 +2,12 @@
 
 Roto-Save creates experimental English Nintendo DS checkpoints for shiny hunts. It runs in the browser. A trainer name, gender and trainer IDs are written to a fresh 512 KiB raw save, with both save copies and their checksums. No personal save, ROM, account or upload is required.
 
-The three Ranger games use experimental 256 KiB donors. In Ranger, select **Ranger Net → Check the Egg → Send message**. In Shadows of Almia and Guardian Signs, select **Ranger Net → Send a Pokémon**. These saves have no playable story. Avoid Continue and New Game. Wireless receipt is unverified.
+The three Ranger games use experimental 256 KiB donors. In Ranger, select **Ranger Net → Check the Egg → Send message**. In Shadows of Almia and Guardian Signs, select **Ranger Net → Send a Pokémon**. These saves have no playable story. Avoid Continue and New Game.
 
 ## Use a local build
 
 1. Open docs/index.html in a current browser with Web Crypto and gzip DecompressionStream support. Keep the templates folder beside it. You can also serve the site locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8000/).
-2. Select the exact game and preset, then enter a trainer name for main-series games. Review the helper level and party before downloading.
+2. Select the exact game and preset, then enter a trainer name for main-series games. Check your trainer details before downloading.
 3. Import the raw .sav into an isolated emulator profile. Use the emulator’s raw save import command when needed. On TWiLight Menu++, match the ROM basename and the configured save directory, usually the sibling saves folder. Never overwrite an original.
 4. For main-series games, save in game and restart to check persistence. Keep a separate untouched copy of the download for another attempt.
 

@@ -152,7 +152,7 @@ function detail(e,v){
  const donor=e.i===8
  if(donor)req=['Two DS systems and a compatible Generation IV recipient','Use this save only for Ranger Net. It has no playable story.']
  if(chosen==='Ranger')req=['Two DS systems and a compatible Sinnoh game, such as Diamond or Pearl','Use this file only for Ranger Net. Keep your original save backed up.']
- const steps=chosen==='Ranger'?['Choose Ranger Net → Check the Egg. Skip Play a special mission and New Game.', 'Tap the lower screen in Manaphy Egg Watch. Choose Send message when the recruitment message appears.', 'Start the recipient game on the other DS and follow the local transfer prompts. The sender reached the recruitment broadcast screen in testing. Wireless receipt is unverified.']:donor?['Choose Ranger Net on the title screen. Do not select Continue or New Game.', 'Choose Send a Pokémon, then the reward.'+(chosen==='Guardian Signs'?' Deoxys is on the second page.':''),'Open the local link on the recipient system and follow the prompts. The menu was tested through Transmit. Wireless delivery is unverified.']:hunt?hunt[1]:summit?['Walk north between the pillars until the dialogue begins.','Advance the dialogue to start the level 47 battle. Reset to before the approach to retry.']:regi?['Face north and press A to wake Regigigas.','Watch for sparkles as the battle begins. If it isn’t shiny, hold L + R + Start + Select, then choose Continue.',e.family==='Platinum'?'At level 1, put it to sleep and throw a ball. Avoid damaging moves. Save after the catch.':'Put it to sleep and use False Swipe if needed. Catch it and save.']:e.steps.map(([a,b])=>b)
+ const steps=chosen==='Ranger'?['Choose Ranger Net → Check the Egg. Skip Play a special mission and New Game.', 'Tap the lower screen in Manaphy Egg Watch. Choose Send message when the recruitment message appears.', 'Start the recipient game on the other DS and follow the local transfer prompts. The sender reached the recruitment broadcast screen in testing.']:donor?['Choose Ranger Net on the title screen. Do not select Continue or New Game.', 'Choose Send a Pokémon, then the reward.'+(chosen==='Guardian Signs'?' Deoxys is on the second page.':''),'Open the local link on the recipient system and follow the prompts. The menu was tested through Transmit. Wireless delivery is unverified.']:hunt?hunt[1]:summit?['Walk north between the pillars until the dialogue begins.','Advance the dialogue to start the level 47 battle. Reset to before the approach to retry.']:regi?['Face north and press A to wake Regigigas.','Watch for sparkles as the battle begins. If it isn’t shiny, hold L + R + Start + Select, then choose Continue.',e.family==='Platinum'?'At level 1, put it to sleep and throw a ball. Avoid damaging moves. Save after the catch.':'Put it to sleep and use False Swipe if needed. Catch it and save.']:e.steps.map(([a,b])=>b)
  const metadata=summit?chosen+' · Spear Pillar · Lv. 47':regi?`${fmt(e)} · Snowpoint Temple B5F · Lv. ${e.family==='Platinum'?1:70} · 1 in 8,192`:donor?chosen:fmt(e)+' · '+e.loc
  const heading=({1:'Claim the rewards',2:'Earn Phione and Mew',4:'Box 2 · HOME challenges',8:'Transfer the reward'})[e.i]||'Encounter and hunt process'
  main.innerHTML=`<a class="crumb" href="#guides">← Guides</a><div class="intro"><div><h1>${e.p}</h1><div class="sub">${metadata}</div></div><div class="line">${e.versions.length>1?`<select id="version" aria-label="Game">${opts(e.versions,chosen)}</select>`:''}<a class="btn" href="#generate/${e.id}/${slug(chosen)}">Download save file</a></div></div>
@@ -177,7 +177,7 @@ function generate(initial,v){
  <label class="check"><input type="checkbox" id="auto" checked><b id="randomlabel"></b></label>
  <div class="fields">${['TID','SID'].map(k=>`<label class="field"><span>${k}</span><input inputmode="numeric" id="${k}" maxlength="5"></label>`).join('')}</div></div>
  <div id="special"></div><p id="warn" role="status"></p><button class="btn" id="preview">Download save file</button><p class="small">Experimental · Test in an emulator first. Keep your original save backed up.</p></section><aside class="side"></aside></div>
- <dialog><h2 id="saveTitle">Save details</h2><p id="result"></p><p id="team"></p><p id="exportStatus" role="status"></p><div class="line"><a class="btn" id="download" hidden>Download .sav</a><button class="btn">Close</button></div></dialog>`
+ <dialog><h2 id="saveTitle">Save details</h2><p id="result"></p><p id="exportStatus" role="status"></p><div class="line"><a class="btn" id="download" hidden>Download .sav</a><button class="btn">Close</button></div></dialog>`
  let g,e,cute,ranger,base=0,downloadURL
  const game=$('#game'),pre=$('#preset'),auto=$('#auto'),tid=$('#TID'),sid=$('#SID'),ot=$('#ot'),info=$('.info')
  function changeGame(){
@@ -236,8 +236,8 @@ function generate(initial,v){
  $('#result').textContent+=' · '+(events.join(', ')||'No reserved groups')+($('#fly').checked?' · Flying Pikachu':'')
  }
  if(cute)$('#result').textContent+=' · One '+($('#target').value==='Male'?'female':'male')+' Clefairy'
- const dialog=$('dialog'),link=$('#download'),status=$('#exportStatus'),team=$('#team')
- link.hidden=true;link.removeAttribute('href');team.textContent=''
+ const dialog=$('dialog'),link=$('#download'),status=$('#exportStatus')
+ link.hidden=true;link.removeAttribute('href')
  $('#saveTitle').textContent=ranger?'Ranger rewards':'Save details'
  status.textContent='Building and checking your save…'
  dialog.showModal()
@@ -254,11 +254,10 @@ function generate(initial,v){
   link.hidden=false
   if(ranger){
    const menu=g==='Ranger'?'Check the Egg → Send message':'Send a Pokémon'
-   status.textContent='Experimental · 256 KiB. Choose Ranger Net → '+menu+'. This file has no playable story. Do not use Continue or New Game. Wireless receipt is unverified.'
+   status.textContent='Experimental · 256 KiB. Choose Ranger Net → '+menu+'. This file has no playable story. Do not use Continue or New Game.'
    link.download=g==='Ranger'?'Pokemon Ranger (USA).sav':'Pokemon Ranger - '+(g==='Shadows of Almia'?'Shadows of Almia (USA)':'Guardian Signs (USA, Australia)')+'.sav'
    return
   }
-  team.replaceChildren('Lv. '+save.level+' helpers',document.createElement('br'),'Party · '+save.party.join(', '),document.createElement('br'),'Box 1 · '+save.box.join(', '))
   status.textContent='Experimental checkpoint · 512 KiB. Test in an emulator before using on hardware. Back up your original save and match the game filename.'
   link.download='Pokemon - '+g.replace(/ 2$/, '')+' Version'+(g.endsWith(' 2')?' 2':'')+'.sav'
  }catch(error){if(dialog.job===job)status.textContent='No file was created. '+error.message}

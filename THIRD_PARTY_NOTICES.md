@@ -6,7 +6,7 @@ The [MIT license](LICENSE) covers original website code and documentation. It do
 
 ## Data, event material and game imagery
 
-The template packs contain generated checkpoints and resident data. Some records use encounter definitions and reconstructed historical event records from PKHeX.Core, including TRU Arceus, TRU Regigigas and the Japanese shiny Genesect. These records do not establish receipt at an official distribution. Independent redistribution rights for this content have not been established. The data is excluded from the MIT grant.
+The template packs contain generated checkpoints and resident data. Some records use encounter definitions and reconstructed historical event records from PKHeX.Core, including TRU Arceus, TRU Regigigas the Japanese shiny Genesect and Golgo’s Octillery. The optional Ranch balloon Pikachu is a custom modification to a Pikachu event record. Both shiny Ranch specials are custom variants. These records do not establish receipt at an official distribution. Independent redistribution rights for this content have not been established. The data is excluded from the MIT grant.
 
 Pokémon, character names, trademarks, game artwork and screenshots belong to their respective owners, including Nintendo, Creatures Inc. and GAME FREAK inc. Roto-Save is unaffiliated with and not endorsed by them. No game ROMs, Nintendo software, BIOS files, community save files or emulator binaries are supplied in the website package. The guide illustrations are upper-screen gameplay captures. The illustrated review, test saves and private lab work are excluded from public packaging. Attribution alone does not grant permission to distribute an image or game asset.
 

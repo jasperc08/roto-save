@@ -58,3 +58,39 @@ footer{flex-wrap:wrap;row-gap:10px}footer .github{color:var(--muted)}footer .git
 #special .events .check input{margin:3px 0 0}
 
 .brand img{transform:scale(1.22)}
+
+dialog[aria-labelledby="saveTitle"]{width:min(92vw,380px);padding:24px}
+dialog .dismiss{position:absolute;right:12px;top:10px;width:40px;height:40px;font:24px/1 sans-serif;color:var(--muted);background:transparent;border:0;padding:0}
+dialog .dismiss:hover{color:white}
+#saveGame{font-size:14px;color:var(--muted);padding-right:30px}
+#saveTitle{font-size:22px;line-height:1.25;margin:5px 0 0;padding-right:16px}
+dialog #result{white-space:pre-line;line-height:1.6;margin:14px 0 0;font-variant-numeric:tabular-nums}
+dialog #download{margin-top:20px}
+dialog #exportStatus{margin:12px 0 0;font-size:13px;line-height:1.45}
+
+.kit-bar{margin-bottom:14px}
+.kit-switch{display:inline-flex;border-radius:8px;background:#18181b;padding:3px}
+.kit-switch button{color:#bbbcc3;padding:7px 18px;font-size:14px;font-weight:550;border-radius:6px}
+.kit-switch [aria-pressed=true]{background:white;color:#101012}
+.kit-team{display:grid;grid-template-columns:min(36%,256px) 1fr;align-items:center;gap:22px}
+.kit-team img{display:block;width:100%;max-width:256px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;image-rendering:pixelated}
+.kit-team dl,.kit-team dd{margin:0}
+.kit-team dl>div{display:grid;grid-template-columns:90px 1fr;padding:10px 0;font-size:14px;line-height:1.45}
+.kit-team dl>div+div{border-top:1px solid var(--line)}
+.kit-team dt,.kit strong{font-weight:550;color:#fff}
+.kit-team dd{color:#c3c3ca}
+.faq .kit-note,.kit-bag p,.kit-exceptions p{font-size:14px;line-height:1.45}
+.faq .kit-note{margin-top:12px;color:var(--muted)}
+.faq .kit-exceptions{border:0;padding:9px 0 0}
+.faq .kit-exceptions summary{font-size:14px;margin:0;color:var(--blue);font-weight:450}
+@media(max-width:770px){.kit-team dl>div{display:block;padding:5px 0}}
+@media(max-width:570px){
+ .kit-team{grid-template-columns:1fr;gap:10px}
+ .kit-team img{margin:auto}
+ .kit-switch{display:flex}
+ .kit-switch button{flex:1;padding:7px}
+}
+.field .language-note{float:right;color:var(--muted);font-size:13px;font-weight:400}
+.ranch-specials{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin-top:15px}
+.ranch-specials .check{font-size:14px;gap:8px;min-height:36px;margin:0}
+.ranch-shiny{font-size:14px;min-height:36px;gap:8px}.ranch-shiny:has(:disabled){color:var(--muted);cursor:default}

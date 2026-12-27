@@ -8,7 +8,7 @@ function loadPack(name) {
   if (!/^[A-Za-z0-9]+$/.test(file)) throw Error('Invalid game.')
   const promise = new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src='templates/'+file+'.js'
+   script.src='templates/'+file+'.js?v=ranch2'
    script.onload=()=>RotoPacks[name]?resolve(RotoPacks[name]):reject(Error('Invalid template pack.'))
    script.onerror=()=>reject(Error('Could not load the game templates. Please retry.'))
    document.head.append(script)
@@ -33,17 +33,22 @@ function shuffle(items){
  }
  return items
 }
-function ranchBatch(pool,groups,fly){
+function ranchBatch(pack,groups,fly,golgo=false,shinySpecials=false){
+ const pool=pack.rows
+ const specials=[]
+ const variant=m=>shinySpecials?{...m,raw:m.shiny}:m
+ if(fly)specials.push(variant(pack.balloon))
+ if(golgo)specials.push(variant(pack.golgo))
+ const count=500-specials.length
  const reserved=new Set()
  const has=id=>groups.includes(id)
- const choices=shuffle(pool.slice(29,-2))
+ const choices=shuffle(pool.slice(28,-2))
  function reserve(match,total){
   let left=total-[...reserved].filter(match).length
   for(const m of choices)if(left>0&&match(m)&&!reserved.has(m)){reserved.add(m);left--}
   if(left>0)throw Error('The selected group could not be built.')
  }
  const need=(id,count)=>reserve(m=>m.id===id,count)
- if(fly)reserved.add(pool[0])
  if(has(2))need(263,25)
  if(has(3))for(const id of [25,52,1,446,216,255])need(id,1)
  if(has(4))need(92,11)
@@ -60,14 +65,18 @@ function ranchBatch(pool,groups,fly){
  if(has(13))need(174,5)
  if(has(14)){need(77,20);need(234,20)}
  if(has(15)){need(163,16);need(337,1);need(338,1)}
- if(has(16))for(const m of pool.slice(1,29))reserved.add(m)
+ if(has(16))for(const m of pool.slice(0,28))reserved.add(m)
  const species=new Set([...reserved].map(m=>m.id))
- for(const m of choices)if(reserved.size<500&&!species.has(m.id)){reserved.add(m);species.add(m.id)}
- for(const m of choices)if(reserved.size<500)reserved.add(m)
- if(reserved.size!==500)throw Error('Incomplete Ranch batch.')
- return [...shuffle([...reserved]),...pool.slice(-2)]
+ for(const m of choices)if(reserved.size<count&&!species.has(m.id)){reserved.add(m);species.add(m.id)}
+ for(const m of choices)if(reserved.size<count)reserved.add(m)
+ if(reserved.size!==count)throw Error('Incomplete Ranch batch.')
+ // Pick ten distinct residents uniformly, then roll each other eligible slot once.
+ // Shuffle again so the guaranteed shinies are scattered across the PC.
+ const residents=shuffle([...reserved]).map((m,i)=>
+  i<10||random(8192)===0 ? {...m,raw:m.shiny} : m)
+ return [...specials,...shuffle(residents),...pool.slice(-2)]
 }
-async function buildSave({game,preset,name,gender,tid,sid,femaleLead=false,groups=[],fly=false}){
+async function buildSave({game,preset,name,gender,tid,sid,femaleLead=false,groups=[],fly=false,golgo=false,shinySpecials=false}){
  const pack=await loadPack(game)
  const t=pack[preset+(femaleLead?'|female':'')]
  if(!t)throw Error('No clean template is available for that selection.')
@@ -82,7 +91,7 @@ async function buildSave({game,preset,name,gender,tid,sid,femaleLead=false,group
  for(let i=0;i<8;i++)put(t.ot+2*i,i<name.length?t.font[name[i]]:i===name.length?65535:0)
  put(t.tid,tid);put(t.tid+2,sid);bytes[t.gender]=gender
  if(preset==='My Pokémon Ranch'){
-  const batch=ranchBatch(await loadPack('Ranch'),groups,fly)
+  const batch=ranchBatch(await loadPack('Ranch'),groups,fly,golgo,shinySpecials)
   batch.forEach((m,i)=>bytes.set(decode64(m.raw),0xc104+(30+i)*136))
   put(0x1e2de,crc16(bytes,0xc100,0x1e2e0-20))
  }

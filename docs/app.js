@@ -33,10 +33,21 @@ function ranchOptions(){
  <p>Reserve space within the 500 residents for groups you want. Other events can happen naturally. Attention and Totem Pole need no special group.</p>
  <div class="between"><button id="all">Select all</button><button id="none">Clear</button></div>
  ${ranchEvents.map(([name,desc],i)=>[0,4].includes(i)?'':`<label class="check"><input class="event" type="checkbox" value="${i+1}"><span>${name}<small>${desc}</small></span></label>`).join('')}
- </details><label class="check"><input type="checkbox" id="fly">Include Flying Pikachu</label>
- <p class="sub">Pokéwalker Pikachu with Fly. The balloon model requires an unreleased event.</p>`
+ </details>
+ <div class="ranch-specials">
+  <label class="check"><input type="checkbox" id="fly" aria-describedby="balloon-note">Flying Pikachu</label>
+  <label class="check"><input type="checkbox" id="golgo">Golgo’s Octillery</label>
+ </div>
+ <label class="check ranch-shiny"><input type="checkbox" id="shinySpecials" disabled aria-describedby="balloon-note">Make selected specials shiny</label>
+ <p class="sub" id="balloon-note">Balloon Pikachu and shiny Octillery are modified for Ranch. Keep them out of transfers and trades.</p>
+ <p class="sub">At least 10 of 500 residents are shiny. Each remaining regular resident has a 1 in 8,192 chance.</p>`
 }
 function bindEvents(){
+ const fly=$('#fly'), golgo=$('#golgo'), shiny=$('#shinySpecials')
+ fly.onchange=golgo.onchange=()=>{
+  shiny.disabled=!fly.checked&&!golgo.checked
+  if(shiny.disabled)shiny.checked=false
+ }
  const choices=[...document.querySelectorAll('.event')]
  const refresh=()=>$('#total').textContent=choices.filter(x=>x.checked).length+' selected'
  choices.forEach(x=>x.onchange=refresh)
@@ -133,7 +144,7 @@ function detail(e,v){
  let req=[
  ['Hall of Fame and National Pokédex','Regirock, Regice and Registeel in the party','Regigigas still asleep on B5F'],
  ['First League victory recorded','297 qualifying Unova species seen','636 qualifying National entries caught'],
- ['Start inside the Jubilife City Pokémon Center.','English My Pokémon Ranch on Wii','Diamond and Pearl on a compatible DS system','Each save has 500 residents, Leafeon and a Bidoof Egg'],
+ ['Start inside the Jubilife City Pokémon Center.','English My Pokémon Ranch on Wii','Diamond and Pearl on a compatible DS system','Each save has 500 residents, including at least 10 shinies, plus Leafeon and a Bidoof Egg'],
  ['A wild Pokémon species that can be male or female'],
  ['Start inside the Castelia City Pokémon Center.','Poké Transporter and Pokémon Bank on 3DS','Pokémon HOME Premium for the move from Bank'],
  ['Member Card event unlocked in Platinum','Darkrai waiting on Newmoon Island'],
@@ -160,7 +171,7 @@ function detail(e,v){
  ${steps.length?`<h2>${heading}</h2>`:''}
  ${e.i===4?`<dl class="goals">${home.map(([slot,name,goal])=>`<div><dt><span>${slot}</span>${name}</dt><dd>${goal}</dd></div>`).join('')}</dl><a class="link" href="https://bulbapedia.bulbagarden.net/wiki/Challenge_(HOME)" target="_blank" rel="noopener">Full HOME challenge list ↗</a>`:`<ol>${steps.map((x,j)=>`<li>${e.i===2?'<b>'+e.steps[j][0]+'. </b>':''}${x}</li>`).join('')}</ol>`}
  ${donor?`<h2>Reward list</h2><ul>${rangerRewards[chosen].map(name=>`<li>${name}</li>`).join('')}</ul>`:''}
- ${e.i===2?`<details><summary>Ranch events</summary><p>Select events when you generate the save. Attention and Totem Pole can happen without a special group.</p><dl class="ranch-list">${ranchList()}</dl></details>`:''}`
+ ${e.i===2?`<details><summary>Ranch events</summary><p>The optional Flying Pikachu and Golgo’s Octillery appear first in Box 2. Pikachu is modified to show balloons and should stay on Ranch. Octillery recreates the Japanese event and wears its Focus Band. Choose “Make selected specials shiny” to make either or both shiny. Shiny Octillery is also modified for Ranch.</p><p>Attention and Totem Pole can happen without a special group.</p><dl class="ranch-list">${ranchList()}</dl></details>`:''}`
  if($('#version'))$('#version').onchange=ev=>location.hash='#guide/'+e.id+'/'+slug(ev.target.value)
 }
 function random(n){
@@ -171,13 +182,13 @@ function random(n){
 function blocks(base){return Array.from({length:25},(_,i)=>base+i).filter(v=>v%8===0&&v+7<=base+24)}
 function generate(initial,v){
  const start=initial?.versions.find(g=>slug(g)===v)||initial?.versions[0]||''
- main.innerHTML=`<h1 class="formtitle">Generate a save</h1><div class="layout formlayout"><section class="panel"><label class="field"><span>Game</span>${pick('game','Choose a game',gameOpts(start))}</label>
+ main.innerHTML=`<h1 class="formtitle">Generate a save</h1><div class="layout formlayout"><section class="panel"><label class="field"><span>Game <small class="language-note">English saves only</small></span>${pick('game','Choose a game',gameOpts(start))}</label>
  <div class="field"><label for="preset" class="label">Preset</label><div class="line">${pick('preset','Choose a preset','')}<a class="info" target="_blank" rel="noopener">i</a></div></div>
  <div id="trainer"><div class="fields"><label class="field"><span>Trainer name</span><input id="ot" maxlength="7" placeholder="Up to 7 characters"></label><div><span class="label">Trainer gender</span><div class="seg"><button aria-pressed="true" class="sel">Male</button><button aria-pressed="false">Female</button></div></div></div>
  <label class="check"><input type="checkbox" id="auto" checked><b id="randomlabel"></b></label>
  <div class="fields">${['TID','SID'].map(k=>`<label class="field"><span>${k}</span><input inputmode="numeric" id="${k}" maxlength="5"></label>`).join('')}</div></div>
  <div id="special"></div><p id="warn" role="status"></p><button class="btn" id="preview">Download save file</button><p class="small">Experimental · Test in an emulator first. Keep your original save backed up.</p></section><aside class="side"></aside></div>
- <dialog><h2 id="saveTitle">Save details</h2><p id="result"></p><p id="exportStatus" role="status"></p><div class="line"><a class="btn" id="download" hidden>Download .sav</a><button class="btn">Close</button></div></dialog>`
+ <dialog aria-labelledby="saveTitle"><button class="dismiss" aria-label="Close">×</button><div id="saveGame"></div><h2 id="saveTitle"></h2><p id="result"></p><a class="btn" id="download" hidden>Download .sav</a><p id="exportStatus" role="status"></p></dialog>`
  let g,e,cute,ranger,base=0,downloadURL
  const game=$('#game'),pre=$('#preset'),auto=$('#auto'),tid=$('#TID'),sid=$('#SID'),ot=$('#ot'),info=$('.info')
  function changeGame(){
@@ -230,19 +241,16 @@ function generate(initial,v){
  $('#preview').onclick=async()=>{
  const t=auto.checked?random(65536):+tid.value, bs=blocks(base)
  const s=!auto.checked?+sid.value:!cute?random(65536):t^((+($('#block').value||bs[random(bs.length)]))+random(8))
- $('#result').textContent=g+' · '+e.presets[g]+(ranger?'':' · '+ot.value+' · '+$('.sel').textContent+' · TID '+t+' · SID '+s)
- if(e.i===2){
- const events=[...document.querySelectorAll('.event:checked')].map(x=>ranchEvents[x.value-1][0])
- $('#result').textContent+=' · '+(events.join(', ')||'No reserved groups')+($('#fly').checked?' · Flying Pikachu':'')
- }
- if(cute)$('#result').textContent+=' · One '+($('#target').value==='Male'?'female':'male')+' Clefairy'
+ $('#saveGame').textContent=g
+ $('#result').hidden=ranger
+ $('#result').textContent=ranger?'':ot.value.trim()+' · '+$('.sel').textContent+'\nTID '+t+'   ·   SID '+s
  const dialog=$('dialog'),link=$('#download'),status=$('#exportStatus')
  link.hidden=true;link.removeAttribute('href')
- $('#saveTitle').textContent=ranger?'Ranger rewards':'Save details'
+ $('#saveTitle').textContent=e.presets[g]
  status.textContent='Building and checking your save…'
  dialog.showModal()
  const opts={game:g,preset:e.presets[g],name:ot.value.trim(),gender:Number($('.sel').textContent==='Female'),tid:t,sid:s,
-  femaleLead:cute&&$('#target').value==='Male',groups:[...document.querySelectorAll('.event:checked')].map(x=>+x.value),fly:!!$('#fly')?.checked}
+  femaleLead:cute&&$('#target').value==='Male',groups:[...document.querySelectorAll('.event:checked')].map(x=>+x.value),fly:!!$('#fly')?.checked,golgo:!!$('#golgo')?.checked,shinySpecials:!!$('#shinySpecials')?.checked}
  const job=Symbol()
  dialog.job=job
  try{
@@ -254,11 +262,11 @@ function generate(initial,v){
   link.hidden=false
   if(ranger){
    const menu=g==='Ranger'?'Check the Egg → Send message':'Send a Pokémon'
-   status.textContent='Experimental · 256 KiB. Choose Ranger Net → '+menu+'. This file has no playable story. Do not use Continue or New Game.'
+   status.textContent='Ranger Net → '+menu+'. No playable story.'
    link.download=g==='Ranger'?'Pokemon Ranger (USA).sav':'Pokemon Ranger - '+(g==='Shadows of Almia'?'Shadows of Almia (USA)':'Guardian Signs (USA, Australia)')+'.sav'
    return
   }
-  status.textContent='Experimental checkpoint · 512 KiB. Test in an emulator before using on hardware. Back up your original save and match the game filename.'
+  status.textContent='Back up your original save before replacing it.'
   link.download='Pokemon - '+g.replace(/ 2$/, '')+' Version'+(g.endsWith(' 2')?' 2':'')+'.sav'
  }catch(error){if(dialog.job===job)status.textContent='No file was created. '+error.message}
  }
@@ -268,18 +276,58 @@ function generate(initial,v){
  changeGame()
 }
 function faq(){
+ const helpers=[
+  ['Gallade','False Swipe, Hypnosis, Thunder Wave, Taunt'],
+  ['Breloom','False Swipe, Spore, Stun Spore, Substitute'],
+  ['Smeargle','False Swipe, Spore, Thunder Wave, Foresight','False Swipe, Spore, Thunder Wave, Soak'],
+  ['Bibarel','Surf, Waterfall, Cut, Rock Climb','Surf, Waterfall, Cut, Dive'],
+  ['Dragonite','Fly, Strength, Rock Smash, Defog','Fly, Strength, Rock Smash, Earthquake']
+ ]
+ const contents=`<div class="kit">
+  <div class="kit-bar">
+   <div class="kit-switch" role="group" aria-label="Save contents">${['Gen IV','Gen V','Bag'].map((label,i)=>`<button aria-pressed="${i===0}">${label}</button>`).join('')}</div>
+  </div>
+  <div class="kit-team"></div>
+  <p class="kit-note">Check your party and Box 1. Helper levels follow the obedience limit. Badges and key items depend on the preset.</p>
+  <details class="kit-exceptions"><summary>Special teams</summary>
+   <p><strong>Cute Charm</strong> adds Clefairy with Pound and Charm.</p>
+   <p><strong>Raikou &amp; Entei</strong> starts at level 30. Farfetch’d replaces Dragonite with Fly, Cut, Aerial Ace and Defog. Bibarel knows Rock Smash instead of Waterfall.</p>
+  </details>
+  <div class="kit-bag" hidden>
+   <p><strong>Poké Balls</strong> · 100 of each standard ball, including Master Balls. HeartGold and SoulSilver also include Apricorn Balls.</p>
+   <p><strong>Healing</strong> · 100 each of Full Restore, Hyper Potion, Max Potion, Full Heal, Revive and Max Revive.</p>
+   <p><strong>PP recovery</strong> · 100 each of Ether, Max Ether, Elixir and Max Elixir.</p>
+   <p><strong>Travel</strong> · 100 each of Max Repel and Escape Rope.</p>
+  </div>
+ </div>`
  const items=[
  ['How do I use a save file?',`<ol><li>Close the game and copy your current save to a safe place. Keep the original backup.</li><li>Match the game, version and language. Give the new file the same name as the game, with a .sav extension. For example, <code>Platinum.nds</code> goes with <code>Platinum.sav</code>.</li><li>Use the folder or import option for your setup below. Start the game without loading a save state.</li><li>For a main-series game, choose Continue. Check your location and party, save in-game and restart. In the original Ranger, choose <strong>Ranger Net → Check the Egg</strong>. For Shadows of Almia and Guardian Signs, choose <strong>Ranger Net → Send a Pokémon</strong>. These files have no playable story.</li></ol>`],
- ['What’s included in a main-series save?', '<p>Story progress, badges, key items and helper levels match the preset.</p><p>Gallade, Breloom and Smeargle handle catches. Bibarel and Dragonite cover HMs (Farfetch’d replaces Dragonite at Burned Tower). Cute Charm adds Clefairy.</p><p>The bag has 100 of each regular ball (including Master Balls and, in HGSS, Apricorn Balls) and 100 each of Full Restore, Max and Hyper Potion, Full Heal, Revive, Ether, Elixir and their Max versions, Max Repel and Escape Rope.</p>'],
+ ['What’s included in a main-series save?', contents],
  ['Where does the file go on a flashcart?', '<p>With the usual TWiLight Menu++ settings, put it in the <code>saves</code> folder beside the game. For example, <code>roms/nds/Platinum.nds</code> uses <code>roms/nds/saves/Platinum.sav</code>.</p><p>If you launch directly from another menu, check where it created the existing save. Match that folder and filename after backing up.</p>'],
  ['How do I load it in an emulator?', '<p>Use the emulator’s raw save import option. If there is no importer, create an in-game save first, close the emulator and check the save folder and file format. Renaming a raw save does not convert it into an emulator-specific format.</p>'],
  ['Why did my old game load?', '<p>Restart without loading a save state. Check the active save folder, game name and file extension, including hidden duplicate extensions such as .sav.sav.</p>'],
  ['Can I use a physical cartridge?', '<p>A retail cartridge stores its own save. You need a compatible save backup and restore tool. Keep a verified backup before restoring another file.</p>'],
+ ['Which languages does Roto-Save support?', '<p>Roto-Save currently generates saves for the English versions of the DS games only.</p>'],
  ['Can I download a save now?', '<p>Yes, for experimental English main-series DS checkpoints. Choose your settings, review the party and use Download .sav. All three Ranger games have experimental Ranger Net donors. Always keep your original save separate.</p>'],
+ ['Is Mystery Gift enabled?', '<p>Yes, in all nine main-series DS games. Select Mystery Gift from the title menu. In HeartGold and SoulSilver, scroll down past Pokéwalker. The album starts empty. Ranger games use Ranger Net instead.</p>'],
  ['Was this vibecoded?', '<p>yes</p>'],
- ['Does the generator pick a shiny for me?', '<p>The game rolls your encounters. Check the guide for when to reset, especially for roamers. Cute Charm uses compatible trainer IDs and a matching lead.</p>']
+ ['Does the generator pick a shiny for me?', '<p>The game rolls your encounters. Ranch saves include at least 10 shiny residents. Check the guide for when to reset, especially for roamers. Cute Charm uses compatible trainer IDs and a matching lead.</p>']
  ]
  main.innerHTML=`<section class="faq"><h1>FAQ</h1>${items.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary>${a}</details>`).join('')}</section>`
+ const team=$('.kit-team'), tabs=main.querySelectorAll('.kit-switch button')
+ function showKit(index){
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+  $('.kit-bag').hidden=index!==2
+  team.hidden=$('.kit-note').hidden=index===2
+  $('.kit-exceptions').hidden=index!==0
+  if(index===2)return
+  const gen=index+4, example=index?2:0
+  const [file,moves,alternate]=helpers[example]
+  team.innerHTML=`<img loading="lazy" width="256" height="192" style="object-position:${index?'bottom':'top'}" src="images/helper${gen}-${file}.png" alt="${file} knows ${alternate||moves}">
+   <dl>${helpers.map(([name,iv,v],i)=>i===example?'':`<div><dt>${name}</dt><dd>${index&&v?v:iv}</dd></div>`).join('')}</dl>`
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>showKit(i))
+ showKit(0)
 }
 function render(){
  if($('dialog')?.open)$('dialog').close()

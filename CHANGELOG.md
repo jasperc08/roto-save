@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added Unova Eevee and Litwick to Box 2 of the Black 2 and White 2 HOME presets and documented their hidden Poké Transporter challenges.
+
 - Diamond and Pearl Ranch saves include at least 10 shiny residents. Remaining regular residents each have a 1 in 8,192 chance. Optional balloon Pikachu and Golgo’s Octillery appear at the start of Box 2. One switch makes either or both selected Pokémon shiny.
 
 - Local raw save downloads for 111 English DS configurations and guides for the three Ranger games.

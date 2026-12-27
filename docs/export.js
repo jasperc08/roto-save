@@ -8,7 +8,7 @@ function loadPack(name) {
   if (!/^[A-Za-z0-9]+$/.test(file)) throw Error('Invalid game.')
   const promise = new Promise((resolve,reject)=>{
    const script=document.createElement('script')
-   script.src='templates/'+file+'.js?v=ranch2'
+   script.src='templates/'+file+'.js?v=home21'
    script.onload=()=>RotoPacks[name]?resolve(RotoPacks[name]):reject(Error('Invalid template pack.'))
    script.onerror=()=>reject(Error('Could not load the game templates. Please retry.'))
    document.head.append(script)

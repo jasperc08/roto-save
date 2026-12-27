@@ -14,6 +14,9 @@
 
 ### Fixed
 
+- Initialized PC box names in all Generation IV saves to prevent crashes when opening storage.
+- Moved the Diamond and Pearl Ranch starting position clear of the Jubilife Pokémon Center counter.
+
 - Corrected early badge counts, pre-League clear flags, obedience levels and the Burned Tower travel helper.
 - Initialized Gen IV party capacity and encrypted empty PC slots so new catches can be stored correctly.
 - Restored missing Johto menu controls and corrected the Johto starter value. Added route-specific orbs, bells and event state.
